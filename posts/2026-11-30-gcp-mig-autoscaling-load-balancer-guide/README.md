@@ -14,7 +14,7 @@ tags:
   - DevOps
   - Instance Template
   - Managed Instance Group (MIG)
-draft: true
+draft: false
 ---
 
 Running a production web application on a single Compute Engine virtual machine leaves you with a single point of failure: if traffic spikes, if `nginx` crashes, or if an entire availability zone experiences maintenance, users hit downtime.
