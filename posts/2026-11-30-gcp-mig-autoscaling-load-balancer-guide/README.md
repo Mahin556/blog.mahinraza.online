@@ -459,6 +459,7 @@ With `2 of 2` backends healthy, let's verify traffic distribution, dynamic scale
 Send 10 sequential requests to the `/whoami` endpoint:
 
 ```bash
+export LB_IP="<YOUR_FRONTEND_IP>"
 for i in {1..10}; do
   curl -s "http://${LB_IP}/whoami"
 done
