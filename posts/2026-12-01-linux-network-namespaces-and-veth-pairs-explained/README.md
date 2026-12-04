@@ -19,7 +19,7 @@ A "container" does not exist as a single object inside the Linux kernel. Instead
 
 Paired with **virtual Ethernet (`veth`) interfaces**—virtual patch cables that cross namespace boundaries—network namespaces form the exact foundation of every Docker container and every Kubernetes Pod.
 
-> **Related Articles:** 
+**Related Articles:** 
 - [Building Container Networking From Scratch with a Linux Bridge (br0): How docker0 and cni0 Work](/posts/2026-12-01-linux-bridge-container-networking-lab/)
 
 ---

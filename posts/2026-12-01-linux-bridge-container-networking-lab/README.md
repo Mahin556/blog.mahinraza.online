@@ -19,7 +19,7 @@ Whenever you install Docker on Linux, an interface named **`docker0`** (`172.17.
 
 All three are instances of the exact same Linux kernel feature: a **software Ethernet bridge (`type bridge`)**. In this hands-on lab, we reproduce single-node container networking completely from scratch—creating two container namespaces (`NS1` and `NS2`), plugging their `veth` cables into `br0`, setting up gateway routing and outbound NAT, and highlighting a subtle bridge IP mistake that trips up almost everyone building this lab for the first time.
 
-> **Related Articles:** 
+**Related Articles:**
 - [Linux Network Namespaces and veth Pairs: How Container and Kubernetes Pod Isolation Really Works](/posts/2026-12-01-linux-network-namespaces-and-veth-pairs-explained/)
 
 ---
