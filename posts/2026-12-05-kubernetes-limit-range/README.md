@@ -82,7 +82,7 @@ Here is what happens under all four ways a developer might author a container sp
 
 ## Core Configuration Examples
 
-### 1. Container Defaults & Min/Max Guardrails
+### Container Defaults & Min/Max Guardrails
 
 This baseline `LimitRange` eliminates `BestEffort` Pods in the `backend` Namespace by assigning sensible `cpu`, `memory`, and `ephemeral-storage` defaults while capping individual containers:
 
@@ -132,7 +132,7 @@ Container   memory             64Mi  2Gi   128Mi            512Mi          -
 
 ---
 
-### 2. Controlling Overcommit with `maxLimitRequestRatio`
+### Controlling Overcommit with `maxLimitRequestRatio`
 
 Even with `min` and `max` bounds, a container requesting `50m` CPU with a `2000m` limit (`40x` overcommit ratio) or `64Mi` memory with a `2Gi` limit (`32x` ratio) lets `kube-scheduler` severely overpack worker nodes—leading to CPU throttling spikes and node-level OOM pressure when traffic surges.
 
@@ -167,7 +167,7 @@ spec:
 
 ---
 
-### 3. Multi-Container `Pod` Totals & `PersistentVolumeClaim` Bounds
+### Multi-Container `Pod` Totals & `PersistentVolumeClaim` Bounds
 
 A Pod running an application container plus three sidecars (service mesh proxy, log forwarder, metrics exporter) might pass per-container `max` checks individually while consuming excessive combined resources. Similarly, CSI storage drivers often fail on tiny volumes (`< 1Gi` on AWS EBS gp3) or risk runaway cloud spend on multi-terabyte claims.
 
