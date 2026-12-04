@@ -1,7 +1,7 @@
 ---
 title: "How to Expose Pod and Container Metadata Using the Kubernetes Downward API"
 description: "A practical guide to the Kubernetes Downward API—covering all supported fieldRef and resourceFieldRef fields, environment variables vs. downwardAPI volumes, live updates, and production patterns."
-date: 2026-12-04
+date: 2026-12-05
 category: "Kubernetes & Containers"
 tags:
   - Kubernetes
