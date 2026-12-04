@@ -48,7 +48,7 @@ Every `ip` invocation follows a consistent `OBJECT` + `COMMAND` grammar:
 ip [ OPTIONS ] OBJECT { COMMAND | help }
 ```
 
-### Interactive Abbreviations vs. Scripts
+#### Interactive Abbreviations vs. Scripts
 
 `ip` supports unambiguous prefix matching on both objects and verbs in interactive shells—so `ip address show`, `ip addr sh`, and `ip a` all execute the exact same query:
 
@@ -61,7 +61,7 @@ ip [ OPTIONS ] OBJECT { COMMAND | help }
 
 > **Scripting Best Practice:** Use shorthand (`ip -br -c a`, `ip r`) at the interactive prompt to save keystrokes, but always spell out full subcommands (`ip -json address show dev eth0`) inside shell scripts, Ansible tasks, and runbooks for clarity.
 
-### Essential Global Formatting Flags
+#### Essential Global Formatting Flags
 
 | Flag | Long Form | What It Does |
 | :--- | :--- | :--- |
@@ -73,7 +73,7 @@ ip [ OPTIONS ] OBJECT { COMMAND | help }
 | **`-j`** | `-json` | Emits structured JSON output *(combine with **`-p`** for pretty-printed JSON)* |
 | **`-n <name>`** | `-netns <name>` | Runs the `ip` command directly inside a target network namespace (shorthand for `ip netns exec <name> ip ...`) |
 
-### Fast Visual Triage vs. Machine-Safe JSON (`jq`)
+#### Fast Visual Triage vs. Machine-Safe JSON (`jq`)
 
 Compare verbose default output against `-br` for humans and `-j` for scripts:
 
@@ -123,7 +123,7 @@ Understanding the key fields on that first line saves hours of blind troubleshoo
 - **`mtu 1500`:** Maximum Layer-3 payload size in bytes before IP fragmentation (`9000` on AWS/cloud jumbo-frame VPCs; `1450` on VXLAN overlay interfaces).
 - **`qdisc fq_codel`:** Active egress traffic-control queuing discipline (`noop` means the interface has never been brought up or has no transmit queue).
 
-### Bringing Interfaces Up/Down and Tuning Link Attributes
+#### Bringing Interfaces Up/Down and Tuning Link Attributes
 
 ```bash
 # Bring an interface online or offline
@@ -146,7 +146,7 @@ sudo ip link set dev pod-eth0 up
 
 > **Remote SSH Warning:** Never run `ip link set dev <primary-nic> down` over an active SSH session without a scheduled fallback timer, or you will immediately sever your own session!
 
-### Checking Packet Drops, Errors, and Collisions (`-s -s`)
+#### Checking Packet Drops, Errors, and Collisions (`-s -s`)
 
 When throughput tanks or TCP retransmissions spike, check hardware/driver RX and TX counters before blaming the application:
 
@@ -172,7 +172,7 @@ ip -s -s link show dev enp0s3
 
 `ip addr` attaches, inspects, and removes Layer-3 IPv4 (`inet`) and IPv6 (`inet6`) addresses on interfaces.
 
-### Filtering Address Listings
+#### Filtering Address Listings
 
 ```bash
 # Show all IPv4 and IPv6 addresses across all interfaces
@@ -185,7 +185,7 @@ ip addr show up
 ip -4 addr show to 10.0.0.0/8
 ```
 
-### Adding, Deleting, and Flushing CIDR Addresses
+#### Adding, Deleting, and Flushing CIDR Addresses
 
 Linux supports assigning **multiple primary and secondary IP addresses** from the same or different subnets directly onto one interface:
 
@@ -207,7 +207,7 @@ sudo ip addr del 192.168.56.100/32 dev enp0s8
 >
 > **Caution with `ip addr flush`:** `sudo ip -4 addr flush dev enp0s8` wipes *every* IPv4 address on `enp0s8` instantly—reserve `flush` for lab teardown or isolated secondary interfaces.
 
-### Reading Address Scopes and Lifetimes
+#### Reading Address Scopes and Lifetimes
 
 ```text
     inet 10.0.2.15/24 metric 100 brd 10.0.2.255 scope global dynamic enp0s3
@@ -227,7 +227,7 @@ sudo ip addr del 192.168.56.100/32 dev enp0s8
 
 Whenever Linux sends or forwards an IP packet, it consults the kernel routing table using **longest-prefix match** (a `/28` route always beats a `/16` route, which always beats `default` `0.0.0.0/0`).
 
-### Reading `ip route show`
+#### Reading `ip route show`
 
 ```bash
 ip route show
@@ -244,7 +244,7 @@ default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
 - **`src 10.0.2.15`:** Default source IP stamped on locally originated packets taking this route if the application didn't `bind()` a specific IP.
 - **`metric 100`:** Tie-breaker when two routes share the **exact same prefix length** (lower metric wins; longest prefix *always* wins before metric is checked!).
 
-### Adding, Replacing, and Null-Routing Subnets
+#### Adding, Replacing, and Null-Routing Subnets
 
 ```bash
 # Route a remote internal subnet via a local next-hop router
@@ -262,7 +262,7 @@ sudo ip route add blackhole 198.51.100.0/24
 
 > **Tip — Prefer `ip route replace` Over `ip route add` in Automation:** `ip route add` exits with `RTNETLINK answers: File exists` if the route is already present, breaking idempotent scripts. `ip route replace` creates the route if missing and atomically updates it if it already exists!
 
-### Tracing Exact Forwarding Paths with `ip route get`
+#### Tracing Exact Forwarding Paths with `ip route get`
 
 On multi-NIC VMs, VPN gateways, or Kubernetes nodes with dozens of CNI routes, guessing which route wins by eyeballing `ip route show` is error-prone. **`ip route get <ip>`** queries the kernel's live FIB lookup engine directly:
 
@@ -301,7 +301,7 @@ ip rule list
 32767:  from all lookup default
 ```
 
-### Example: Source-Based Routing for a Secondary NIC (`eth1`)
+#### Example: Source-Based Routing for a Secondary NIC (`eth1`)
 
 Force all traffic originating from `10.0.2.10` (`eth1`) to use its own dedicated gateway (`10.0.2.1`) in custom table `200`:
 
@@ -335,7 +335,7 @@ ip neigh show
 10.0.2.99 dev enp0s3 INCOMPLETE
 ```
 
-### Decoding Kernel Neighbor (`NUD`) States
+#### Decoding Kernel Neighbor (`NUD`) States
 
 Every `ip neigh` entry ends with a **Neighbor Unreachability Detection** state that immediately tells you whether Layer-2 reachability is healthy:
 
@@ -347,7 +347,7 @@ Every `ip neigh` entry ends with a **Neighbor Unreachability Detection** state t
 | **`INCOMPLETE` / `FAILED`** | Linux broadcast ARP requests, **and nobody answered**. Check whether the target host is down, on the wrong VLAN/subnet mask, or blocked by switch port isolation. |
 | **`PERMANENT`** | Static administrator-configured MAC mapping that never expires. |
 
-### Managing Neighbor Entries
+#### Managing Neighbor Entries
 
 ```bash
 # Flush stale/cached ARP entries on an interface (e.g., after failover VIP MAC move)
@@ -366,7 +366,7 @@ sudo ip neigh replace 10.0.2.50 lladdr 08:00:27:aa:bb:cc nud permanent dev enp0s
 
 Modern container runtimes (`containerd`, Docker, LXD) and Kubernetes CNI plugins construct virtual networks using the exact same `ip link` and `ip netns` primitives available in your shell. (For managed system-container bridges, see [LXD Bridge Networking (`lxdbr0`)](/posts/2026-11-22-lxd-bridge-networking-guide/).)
 
-### Creating an 802.1Q VLAN Sub-Interface
+#### Creating an 802.1Q VLAN Sub-Interface
 
 ```bash
 # Tag traffic for VLAN 100 on parent trunk interface enp0s8
@@ -378,7 +378,7 @@ sudo ip link set dev enp0s8.100 up
 ip -d link show dev enp0s8.100
 ```
 
-### Wiring a Container Namespace to a Linux Bridge (`br0` + `veth`)
+#### Wiring a Container Namespace to a Linux Bridge (`br0` + `veth`)
 
 ```bash
 # 1. Create an in-kernel Layer-2 virtual switch (bridge)
@@ -415,7 +415,7 @@ sudo ip link del br0
 
 Two underused `iproute2` features shine during live incident debugging and high-scale provisioning:
 
-### Real-Time Netlink Event Stream (`ip monitor`)
+#### Real-Time Netlink Event Stream (`ip monitor`)
 
 Instead of running `watch -n 1 ip route` and missing sub-second route flaps, subscribe directly to the kernel's Netlink multicast event bus:
 
@@ -427,7 +427,7 @@ ip -ts monitor all
 ip -ts monitor link route
 ```
 
-### Fast Atomic Provisioning (`ip -batch`)
+#### Fast Atomic Provisioning (`ip -batch`)
 
 When configuring hundreds of routes, blackholes, or `veth` ports, spawning 500 separate `ip` processes adds noticeable shell overhead. `ip -batch` executes an entire file of subcommands inside a single `ip` process (add `-force` to continue past non-fatal errors):
 
