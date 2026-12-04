@@ -1,6 +1,6 @@
 ---
 title: "Kubernetes LimitRange Guide: Default Requests, Resource Bounds, and Namespace Guardrails"
-description: "Complete production guide to Kubernetes LimitRange—covering Container, Pod, and PersistentVolumeClaim constraints, LimitRanger admission internals, request/limit defaulting edge cases, QoS impact, and ResourceQuota pairing."
+description: "Complete production guide to Kubernetes LimitRange covering Container, Pod, and PersistentVolumeClaim constraints, LimitRanger admission internals, request/limit defaulting edge cases, QoS impact, and ResourceQuota pairing."
 date: 2026-12-05
 category: "Kubernetes & Containers"
 tags:
