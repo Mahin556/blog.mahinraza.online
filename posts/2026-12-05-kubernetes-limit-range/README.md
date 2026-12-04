@@ -11,7 +11,7 @@ tags:
   - CKA
   - Containers
   - DevOps
-draft: true
+draft: false
 ---
 
 In a shared Kubernetes cluster, a single Deployment pushed without `resources.requests` or `resources.limits` creates immediate reliability risks. Containers without memory limits can leak RAM until the Linux kernel OOM-kills critical workloads on the worker node; containers with `0m` CPU requests look "free" to `kube-scheduler` and get bin-packed onto already saturated nodes; and a careless `PersistentVolumeClaim` requesting `50Ti` of block storage can blow past cloud budgets in seconds. Conversely, when platform teams enable a `ResourceQuota` on a Namespace, **every Pod that omits explicit CPU or memory specs is rejected outright** unless defaults are injected automatically.
