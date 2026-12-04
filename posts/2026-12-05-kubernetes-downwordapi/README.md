@@ -1,6 +1,6 @@
 ---
 title: "How to Expose Pod and Container Metadata Using the Kubernetes Downward API"
-description: "A practical guide to the Kubernetes Downward API—covering all supported fieldRef and resourceFieldRef fields, environment variables vs. downwardAPI volumes, live updates, and production patterns."
+description: "A practical guide to the Kubernetes Downward API covering all supported fieldRef and resourceFieldRef fields, environment variables vs. downwardAPI volumes, live updates, and production patterns."
 date: 2026-12-05
 category: "Kubernetes & Containers"
 tags:
@@ -242,7 +242,7 @@ kubectl exec downward-api-demo -- ls -la /etc/podinfo
 kubectl exec downward-api-demo -- sh -c 'head -n 20 /etc/podinfo/labels /etc/podinfo/cpu_request_millicores /etc/podinfo/mem_limit_bytes'
 ```
 
-Notice how `kubelet` uses timestamped hidden directories (`..2026_11_25_...`) and a `..data` symbolic link—the exact same atomic projection mechanism used for `ConfigMap` and `Secret` volumes:
+Notice how `kubelet` uses timestamped hidden directories (`..2026_11_25_...`) and a `..data` symbolic link the exact same atomic projection mechanism used for `ConfigMap` and `Secret` volumes:
 
 ```text
 drwxrwxrwt    3 root     root           180 Nov 25 09:30 .
