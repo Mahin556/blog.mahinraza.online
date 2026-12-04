@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes Downward API Examples: Practical YAML Manifests for Pod Metadata, Limits, and Volumes"
 description: "Copy-pasteable Kubernetes Downward API YAML examples—covering Pod identity environment variables, container CPU and memory resourceFieldRef limits, single label/annotation lookups, downwardAPI volume files, and sidecar metadata sharing."
-date: 2026-12-04
+date: 2026-12-05
 category: "Kubernetes & Containers"
 tags:
   - Kubernetes
