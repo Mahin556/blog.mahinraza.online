@@ -40,7 +40,7 @@ Most minimal Ubuntu, Debian, RHEL, and container base images no longer ship `net
 
 ---
 
-## 1. Command Syntax, Global Flags & JSON Scripting
+## Command Syntax, Global Flags & JSON Scripting
 
 Every `ip` invocation follows a consistent `OBJECT` + `COMMAND` grammar:
 
@@ -101,7 +101,7 @@ ip -4 -j addr show dev enp0s3 | jq -r '.[0].addr_info[0].local'
 
 ---
 
-## 2. Managing Network Interfaces (`ip link` — Layer 2)
+## Managing Network Interfaces (`ip link` — Layer 2)
 
 `ip link` inspects and modifies physical NICs, loopback devices, VLANs, bridges, bonds, and virtual interfaces at **Layer 2 (Data Link Layer)**.
 
@@ -168,7 +168,7 @@ ip -s -s link show dev enp0s3
 
 ---
 
-## 3. Managing IPv4 & IPv6 Addresses (`ip addr` — Layer 3)
+## Managing IPv4 & IPv6 Addresses (`ip addr` — Layer 3)
 
 `ip addr` attaches, inspects, and removes Layer-3 IPv4 (`inet`) and IPv6 (`inet6`) addresses on interfaces.
 
@@ -223,7 +223,7 @@ sudo ip addr del 192.168.56.100/32 dev enp0s8
 
 ---
 
-## 4. Inspecting & Programming Kernel Routing (`ip route`)
+## Inspecting & Programming Kernel Routing (`ip route`)
 
 Whenever Linux sends or forwards an IP packet, it consults the kernel routing table using **longest-prefix match** (a `/28` route always beats a `/16` route, which always beats `default` `0.0.0.0/0`).
 
@@ -284,7 +284,7 @@ ip route get 10.244.2.15 from 10.244.1.10 iif cni0
 
 ---
 
-## 5. Policy-Based Routing (`ip rule` & Multiple Tables)
+## Policy-Based Routing (`ip rule` & Multiple Tables)
 
 Standard IP routing decides the next hop based solely on the **destination IP**. That breaks on multi-homed servers—for example, when `eth0` (`10.0.1.10`) has the default gateway, and a client connects to `eth1` (`10.0.2.10`). Reply packets follow the `main` default route out `eth0`, triggering asymmetric routing drops on stateful firewalls or strict Reverse Path Filtering (`rp_filter`).
 
@@ -321,7 +321,7 @@ ip route get 1.1.1.1 from 10.0.2.10
 
 ---
 
-## 6. ARP & IPv6 Neighbor Cache (`ip neigh`)
+## ARP & IPv6 Neighbor Cache (`ip neigh`)
 
 When a destination IP sits on a local subnet (or after `ip route` picks a next-hop gateway IP), Linux uses **ARP** (IPv4) or **Neighbor Discovery / NDISC** (IPv6) to resolve that Layer-3 IP into a Layer-2 Ethernet MAC address.
 
@@ -362,7 +362,7 @@ sudo ip neigh replace 10.0.2.50 lladdr 08:00:27:aa:bb:cc nud permanent dev enp0s
 
 ---
 
-## 7. Virtual Bridges, VLANs, `veth` Pairs & Network Namespaces
+## Virtual Bridges, VLANs, `veth` Pairs & Network Namespaces
 
 Modern container runtimes (`containerd`, Docker, LXD) and Kubernetes CNI plugins construct virtual networks using the exact same `ip link` and `ip netns` primitives available in your shell. (For managed system-container bridges, see [LXD Bridge Networking (`lxdbr0`)](/posts/2026-11-22-lxd-bridge-networking-guide/).)
 
@@ -411,7 +411,7 @@ sudo ip link del br0
 
 ---
 
-## 8. Live Kernel Event Monitoring & Atomic Batching
+## Live Kernel Event Monitoring & Atomic Batching
 
 Two underused `iproute2` features shine during live incident debugging and high-scale provisioning:
 
@@ -443,7 +443,7 @@ sudo ip -batch /tmp/routes.batch
 
 ---
 
-## 9. Runtime Changes vs. Making Configuration Persistent
+## Runtime Changes vs. Making Configuration Persistent
 
 Every `ip` command modifies **live kernel memory only**—if the machine reboots or your network manager restarts the interface, manual `ip addr` / `ip route` changes are wiped clean.
 
