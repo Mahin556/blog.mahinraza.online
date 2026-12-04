@@ -105,7 +105,7 @@ ip -4 -j addr show dev enp0s3 | jq -r '.[0].addr_info[0].local'
 
 `ip link` inspects and modifies physical NICs, loopback devices, VLANs, bridges, bonds, and virtual interfaces at **Layer 2 (Data Link Layer)**.
 
-### Inspecting Link State and Flags
+#### Inspecting Link State and Flags
 
 ```bash
 ip link show dev enp0s3
