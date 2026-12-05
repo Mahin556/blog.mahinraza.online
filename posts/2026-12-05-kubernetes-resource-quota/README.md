@@ -12,7 +12,7 @@ tags:
   - CKA
   - Containers
   - DevOps
-draft: true
+draft: false
 ---
 
 In a multi-tenant Kubernetes cluster shared across engineering teams, staging environments, and CI/CD runners, per-container limits alone cannot protect cluster capacity. Even when every Pod obeys a [LimitRange](/posts/2026-11-26-kubernetes-limit-range/), a misconfigured HorizontalPodAutoscaler, a runaway `CronJob` loop, or a developer provisioning twenty `LoadBalancer` Services can still exhaust worker node CPU/RAM, saturate `etcd` object storage, or rack up unexpected cloud bills.
