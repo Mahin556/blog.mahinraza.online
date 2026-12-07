@@ -10,7 +10,7 @@ tags:
   - Rollout
   - Containers
   - DevOps
-draft: true
+draft: false
 ---
 
 Updating a Kubernetes `ConfigMap` does **not** automatically restart Pods that consume it as environment variables (`env` / `envFrom`) or `subPath` mounts. Because a `Deployment` controller only triggers a rolling update when **`spec.template`** changes, your existing Pods keep running with stale configuration until something modifies the Pod template.
