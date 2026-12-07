@@ -8,7 +8,7 @@ tags:
   - ConfigMap
   - Containers
   - DevOps
-draft: true
+draft: false
 ---
 
 Containers make application binaries portable across environments, but configuration—database hosts, feature flags, log levels, and upstream URLs—changes between `dev`, `staging`, and `prod`. Baking those settings into a container image forces a full image rebuild for every minor config tweak.
