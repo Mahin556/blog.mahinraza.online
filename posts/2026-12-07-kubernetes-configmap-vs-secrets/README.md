@@ -10,7 +10,7 @@ tags:
   - Security
   - Containers
   - DevOps
-draft: true
+draft: false
 ---
 
 Kubernetes **`ConfigMap`** and **`Secret`** objects look similar on the surface: both are namespace-scoped key-value resources capped at **`1 MiB`** that inject settings into Pods as environment variables or mounted files.
