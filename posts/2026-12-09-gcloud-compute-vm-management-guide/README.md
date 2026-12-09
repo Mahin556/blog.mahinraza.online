@@ -21,8 +21,6 @@ Every single operation available on a **Google Cloud Compute Engine** virtual ma
 
 > **Scaling Beyond Single VMs:** Once you are ready to turn a single VM blueprint into an autohealing, multi-zone fleet behind a global load balancer, pair this guide with [Deploying High-Availability Web Apps on GCP with Managed Instance Groups, Autoscaling, and Load Balancing](https://blog.mahinraza.online/posts/2026-11-30-gcp-mig-autoscaling-load-balancer-guide/).
 
-![Managing Compute Engine VMs End-to-End With gcloud compute](./gcloud-compute-vm-lifecycle.svg)
-
 ---
 
 ## Quick Start: Production-Hardened VM in One Command
