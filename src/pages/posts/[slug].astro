@@ -60,7 +60,7 @@ const hasToc = toc.length > 0;
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
 
   <!-- Article Hero -->
-  <header class="border-b border-slate-200/80 dark:border-slate-800/90 bg-white dark:bg-[#0d1426] pt-8 pb-8 sm:pt-12 sm:pb-12">
+  <header class="border-b border-slate-200/80 dark:border-slate-800/90 bg-white dark:bg-[#0d1426] pt-6 pb-6 sm:pt-12 sm:pb-12">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
       <!-- Breadcrumb & Metadata -->
       <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400 dark:text-slate-500">
@@ -92,27 +92,27 @@ const hasToc = toc.length > 0;
       </div>
 
       <!-- Title -->
-      <h1 class="mt-4 max-w-5xl font-display text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight text-slate-900 dark:text-slate-50 leading-[1.18]">
+      <h1 class="mt-3.5 sm:mt-4 max-w-5xl font-display text-2xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight text-slate-900 dark:text-slate-50 leading-[1.22] sm:leading-[1.18] break-words">
         {post.title}
       </h1>
 
       <!-- Summary -->
-      <p class="mt-4 max-w-4xl text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+      <p class="mt-3.5 sm:mt-4 max-w-4xl text-[15px] sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 break-words">
         {post.description}
       </p>
 
       <!-- Tags -->
-      <div class="mt-5">
+      <div class="mt-4 sm:mt-5">
         <TagPills tags={post.tags} size="sm" />
       </div>
 
       <!-- Author & Share Bar -->
-      <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 dark:border-slate-800 pt-5">
+      <div class="mt-5 sm:mt-7 flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-t border-slate-100 dark:border-slate-800 pt-4 sm:pt-5">
         <a
           href={post.author.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-3 group"
+          class="inline-flex min-w-0 items-center gap-3 group"
         >
           <img
             src={post.author.avatarUrl}
@@ -121,9 +121,9 @@ const hasToc = toc.length > 0;
             height="38"
             loading="eager"
             decoding="async"
-            class="h-9 w-9 rounded-lg bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-700 object-cover"
+            class="h-9 w-9 shrink-0 rounded-lg bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-700 object-cover"
           />
-          <div>
+          <div class="min-w-0">
             <div class="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors">
               {post.author.name}
             </div>
@@ -199,7 +199,7 @@ const hasToc = toc.length > 0;
   <!-- Article Body + Desktop TOC -->
   <div
     class:list={[
-      'mx-auto w-full px-4 pt-8 pb-10 sm:px-6 sm:pt-12 sm:pb-12 lg:px-8',
+      'mx-auto w-full px-3 pt-5 pb-8 sm:px-6 sm:pt-12 sm:pb-12 lg:px-8',
       hasToc
         ? 'xl:max-w-[86rem] xl:pr-6 2xl:max-w-[100rem] 2xl:px-6'
         : 'max-w-5xl',
@@ -219,7 +219,7 @@ const hasToc = toc.length > 0;
           hasToc && 'xl:col-start-1 2xl:col-start-2',
         ]}
       >
-        <div class="rounded-xl border border-slate-200/80 dark:border-slate-800/90 bg-white dark:bg-slate-900/75 p-5 sm:p-8 lg:p-10 shadow-[0_1px_3px_rgba(15,23,42,0.03)] dark:shadow-[0_12px_32px_rgba(2,6,23,0.4)]">
+        <div class="rounded-xl border border-slate-200/80 dark:border-slate-800/90 bg-white dark:bg-slate-900/75 p-4 sm:p-8 lg:p-10 shadow-[0_1px_3px_rgba(15,23,42,0.03)] dark:shadow-[0_12px_32px_rgba(2,6,23,0.4)]">
           <!-- Mobile / Tablet Collapsible TOC -->
           <TableOfContents items={toc} variant="mobile" />
 
@@ -227,7 +227,7 @@ const hasToc = toc.length > 0;
           <article id="article-body" class="blog-body" set:html={html} />
 
         <!-- Bottom Share & Edit Strip -->
-        <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800 pt-6">
+        <div class="mt-8 sm:mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800 pt-5 sm:pt-6">
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1">
               Share:
@@ -279,7 +279,7 @@ const hasToc = toc.length > 0;
         </div>
 
         <!-- Author Bio Card -->
-        <div class="mt-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-5 sm:p-6">
+        <div class="mt-6 sm:mt-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 sm:p-6">
           <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <img
               src={post.author.avatarUrl}
@@ -288,9 +288,9 @@ const hasToc = toc.length > 0;
               height="56"
               loading="lazy"
               decoding="async"
-              class="h-14 w-14 rounded-lg bg-white dark:bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-700 object-cover"
+              class="h-12 w-12 sm:h-14 sm:w-14 shrink-0 rounded-lg bg-white dark:bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-700 object-cover"
             />
-            <div class="flex-1">
+            <div class="min-w-0 flex-1 w-full">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
@@ -437,10 +437,19 @@ const hasToc = toc.length > 0;
         updateActiveToc();
       }
 
+      // 2b. Auto-close collapsible mobile TOC after selecting a section
+      document.querySelectorAll('details[data-mobile-toc] a[data-toc-link]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const details = link.closest('details');
+          if (details) details.removeAttribute('open');
+        });
+      });
+
       // 3. Copy code buttons
       document.querySelectorAll('.code-copy-btn').forEach((btn) => {
         btn.addEventListener('click', async function () {
-          const pre = btn.closest('pre');
+          const wrapper = btn.closest('.code-block-wrapper');
+          const pre = wrapper ? wrapper.querySelector('pre') : btn.closest('pre');
           const codeEl = pre ? pre.querySelector('code') : null;
           if (!codeEl) return;
           const labelSpan = btn.querySelector('span');

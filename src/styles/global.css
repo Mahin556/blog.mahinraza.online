@@ -12,9 +12,11 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
   background-color: #f8fafc;
   color: #0f172a;
   font-family: Inter, "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
 }
 
 html.dark {
@@ -23,6 +25,7 @@ html.dark {
 }
 
 body {
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -57,14 +60,20 @@ html.dark .bg-engineering-grid {
 }
 
 /* Article prose & lists */
+.blog-body {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
 .blog-body ul {
   list-style-type: disc;
-  padding-left: 1.625rem;
-  margin-top: 1.25rem;
-  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
   color: #334155;
-  font-size: 1.0625rem;
-  line-height: 1.85;
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
 html.dark .blog-body ul {
@@ -73,12 +82,23 @@ html.dark .blog-body ul {
 
 .blog-body ol {
   list-style-type: decimal;
-  padding-left: 1.625rem;
-  margin-top: 1.25rem;
-  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
   color: #334155;
-  font-size: 1.0625rem;
-  line-height: 1.85;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+@media (min-width: 640px) {
+  .blog-body ul,
+  .blog-body ol {
+    padding-left: 1.625rem;
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.85;
+  }
 }
 
 html.dark .blog-body ol {
@@ -86,8 +106,9 @@ html.dark .blog-body ol {
 }
 
 .blog-body li {
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
+  margin-top: 0.45rem;
+  margin-bottom: 0.45rem;
+  overflow-wrap: break-word;
 }
 
 .blog-body li::marker {
@@ -119,25 +140,62 @@ html.dark .blog-body hr {
 }
 
 /* Code blocks styling */
+.code-block-wrapper {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  border-radius: 0.625rem;
+  background-color: #24292e;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+html.dark .code-block-wrapper {
+  background-color: #090d16;
+  border-color: #1e293b;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
 .blog-body pre {
   position: relative;
   font-family: 'JetBrains Mono', 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Consolas', 'Courier New', monospace !important;
-  font-size: 13.5px !important;
+  font-size: 12.5px !important;
   line-height: 1.65 !important;
   font-weight: 400 !important;
-  margin-top: 1.75rem !important;
-  margin-bottom: 1.75rem !important;
-  padding: 2.85rem 1.25rem 1.25rem 1.25rem !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+  padding: 0.95rem 1rem !important;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid #1e293b !important;
   border-radius: 0.625rem !important;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+@media (min-width: 640px) {
+  .code-block-wrapper {
+    margin-top: 1.75rem;
+    margin-bottom: 1.75rem;
+  }
+  .blog-body pre {
+    font-size: 13.5px !important;
+    padding: 1.15rem 1.25rem !important;
+  }
 }
 
 html.dark .blog-body pre {
   background-color: #090d16 !important;
   border-color: #1e293b !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+.code-block-wrapper pre {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 .blog-body pre code {
@@ -150,26 +208,22 @@ html.dark .blog-body pre {
   padding: 0 !important;
   color: inherit !important;
   white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
 }
 
 /* Language label & Copy button */
 .code-block-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.4rem 0.85rem;
-  background: rgba(15, 23, 42, 0.65);
+  padding: 0.45rem 0.85rem;
+  background: rgba(15, 23, 42, 0.72);
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-  border-radius: 0.625rem 0.625rem 0 0;
-  z-index: 2;
 }
 
 html.dark .code-block-header {
-  background: rgba(30, 41, 59, 0.5);
+  background: rgba(30, 41, 59, 0.55);
   border-bottom-color: rgba(148, 163, 184, 0.12);
 }
 
@@ -263,12 +317,26 @@ html.dark .copy-link-btn.copied {
 .blog-body :not(pre) > code {
   font-family: 'JetBrains Mono', 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Consolas', monospace;
   font-size: 0.82em;
-  padding: 0.15rem 0.42rem;
+  padding: 0.14rem 0.38rem;
   border-radius: 0.3rem;
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
   color: #0f766e;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.blog-body table :not(pre) > code {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.table-scroll-wrapper {
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
 }
 
 html.dark .inline-code,
@@ -280,14 +348,22 @@ html.dark .blog-body :not(pre) > code {
 
 /* Blockquotes */
 .blog-body blockquote {
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
   border-left: 3px solid #0d9488;
   background: #f0fdfa;
-  padding: 1.15rem 1.4rem;
+  padding: 0.95rem 1.05rem;
   border-radius: 0 0.5rem 0.5rem 0;
   font-style: normal;
   color: #1e293b;
+}
+
+@media (min-width: 640px) {
+  .blog-body blockquote {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1.15rem 1.4rem;
+  }
 }
 
 html.dark .blog-body blockquote {
@@ -370,10 +446,10 @@ html.dark .heading-anchor:hover {
 /* Back to top button */
 .back-to-top {
   position: fixed;
-  bottom: 1.75rem;
-  right: 1.75rem;
-  width: 2.75rem;
-  height: 2.75rem;
+  bottom: max(1rem, env(safe-area-inset-bottom, 1rem));
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 0.625rem;
   background: #0f172a;
   border: 1px solid #1e293b;
@@ -387,6 +463,15 @@ html.dark .heading-anchor:hover {
   transform: translateY(10px);
   transition: all 0.25s ease;
   z-index: 50;
+}
+
+@media (min-width: 640px) {
+  .back-to-top {
+    bottom: 1.75rem;
+    right: 1.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 html.dark .back-to-top {
@@ -508,8 +593,8 @@ html.dark .toc-nav a.toc-h3 {
 }
 
 .blog-lightbox-overlay img {
-  max-width: 90vw;
-  max-height: 90vh;
+  max-width: 94vw;
+  max-height: 88dvh;
   border-radius: 0.625rem;
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
   transform: scale(0.95);
@@ -522,8 +607,8 @@ html.dark .toc-nav a.toc-h3 {
 
 .blog-lightbox-close {
   position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
+  top: max(1rem, env(safe-area-inset-top, 1rem));
+  right: 1rem;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.5rem;
@@ -537,19 +622,31 @@ html.dark .toc-nav a.toc-h3 {
   transition: all 0.2s;
 }
 
+@media (min-width: 640px) {
+  .blog-lightbox-overlay img {
+    max-width: 90vw;
+    max-height: 90vh;
+  }
+  .blog-lightbox-close {
+    top: 1.5rem;
+    right: 1.5rem;
+  }
+}
+
 .blog-lightbox-close:hover {
   background: rgba(255, 255, 255, 0.25);
 }
 
 /* Native Mermaid diagram blocks */
 .mermaid-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: block;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mermaid-canvas {
   width: 100%;
+  min-width: 0;
   display: flex;
   justify-content: center;
 }
@@ -557,6 +654,20 @@ html.dark .toc-nav a.toc-h3 {
 .mermaid-canvas svg {
   max-width: 100% !important;
   height: auto !important;
+}
+
+/* Collapsible mobile TOC chevron rotation */
+details[open] > summary .toc-chevron {
+  transform: rotate(180deg);
+}
+
+/* Hide scrollbar for horizontal mobile filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media print {

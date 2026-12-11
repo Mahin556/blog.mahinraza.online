@@ -4,7 +4,7 @@
 <!-- Global Client-Side Search Modal -->
 <div
   id="search-modal"
-  class="fixed inset-0 z-50 hidden items-start justify-center bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm px-4 pt-16 sm:pt-24"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm px-3 sm:px-4 pt-4 sm:pt-24"
   role="dialog"
   aria-modal="true"
   aria-labelledby="search-modal-label"
@@ -14,7 +14,7 @@
     id="search-modal-panel"
   >
     <!-- Search Input Bar -->
-    <div class="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 px-4 py-3.5">
+    <div class="flex items-center gap-2.5 sm:gap-3 border-b border-slate-100 dark:border-slate-800 px-3.5 sm:px-4 py-3 sm:py-3.5">
       <svg class="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
@@ -25,31 +25,32 @@
         id="search-modal-input"
         type="search"
         autocomplete="off"
-        placeholder="Search blogs, Kubernetes, AWS, Prometheus, OpenTelemetry..."
-        class="w-full border-0 bg-transparent text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-0"
+        placeholder="Search blogs, Kubernetes, GCP, AWS..."
+        class="min-w-0 w-full border-0 bg-transparent text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-0"
       />
       <button
         type="button"
         id="search-modal-close"
-        class="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+        class="shrink-0 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
       >
         ESC
       </button>
     </div>
 
     <!-- Results Container -->
-    <div id="search-modal-results" class="max-h-[60vh] overflow-y-auto p-3">
+    <div id="search-modal-results" class="max-h-[65dvh] sm:max-h-[60vh] overflow-y-auto p-2.5 sm:p-3">
       <div class="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
         Type to search across all DevOps, Cloud &amp; SRE blogs.
       </div>
     </div>
 
     <!-- Footer Hint -->
-    <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 px-4 py-2.5 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex items-center gap-3">
+    <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs text-slate-500 dark:text-slate-400">
+      <div class="hidden sm:flex items-center gap-3">
         <span><kbd class="rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px]">↑↓</kbd> Navigate</span>
         <span><kbd class="rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px]">↵</kbd> Open</span>
       </div>
+      <span class="sm:hidden font-mono text-[11px] text-slate-400 dark:text-slate-500">Tap a result to open</span>
       <span id="search-modal-count" class="font-mono text-[11px]"></span>
     </div>
   </div>
@@ -210,10 +211,10 @@
               encodeURIComponent(item.slug) +
               '/" data-search-result-idx="' +
               idx +
-              '" class="block rounded-lg border p-3.5 transition-colors ' +
+              '" class="block rounded-lg border p-3 sm:p-3.5 transition-colors ' +
               activeClass +
               '">' +
-              '<div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">' +
+              '<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400 mb-1">' +
               '<span class="font-medium text-teal-700 dark:text-teal-400">' +
               escapeHtml(item.category) +
               '</span>' +
@@ -228,7 +229,7 @@
               escapeHtml(item.readingTimeText) +
               '</span>' +
               '</div>' +
-              '<div class="text-sm font-semibold text-slate-900 dark:text-slate-100">' +
+              '<div class="text-sm font-semibold text-slate-900 dark:text-slate-100 break-words">' +
               escapeHtml(item.title) +
               '</div>' +
               '<p class="mt-1 line-clamp-1 text-xs text-slate-600 dark:text-slate-400">' +

@@ -10,25 +10,25 @@ const { items, variant } = Astro.props;
 ---
 
 {items.length > 0 && variant === 'mobile' && (
-  <details class="xl:hidden my-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-4 shadow-sm">
+  <details data-mobile-toc class="xl:hidden mb-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-3.5 sm:p-4">
     <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-slate-900 dark:text-slate-100 select-none">
       <span class="inline-flex items-center gap-2">
         <span class="font-mono text-xs text-teal-600 dark:text-teal-400" aria-hidden="true">//</span>
         <span>Contents</span>
-        <span class="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+        <span class="rounded bg-white dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70">
           {items.length}
         </span>
       </span>
-      <svg class="h-4 w-4 text-slate-400 dark:text-slate-500 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="toc-chevron h-4 w-4 text-slate-400 dark:text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
       </svg>
     </summary>
-    <nav class="toc-nav mt-3 pt-2 max-h-72 overflow-y-auto" aria-label="Table of contents">
+    <nav class="toc-nav mt-3 pt-2 max-h-64 sm:max-h-72 overflow-y-auto" aria-label="Table of contents">
       {items.map((item) => (
         <a
           href={`#${item.id}`}
           data-toc-link={item.id}
-          class={item.level === 3 ? 'toc-h3' : ''}
+          class:list={[item.level === 3 && 'toc-h3', 'break-words']}
         >
           {item.text}
         </a>

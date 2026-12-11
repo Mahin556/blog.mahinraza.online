@@ -181,12 +181,12 @@ export async function renderPostMarkdown(
 
         const sizeClasses =
           depth === 1
-            ? 'my-6 mt-10 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50'
+            ? 'my-5 sm:my-6 mt-8 sm:mt-10 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 break-words'
             : depth === 2
-              ? 'my-5 mt-10 text-2xl sm:text-3xl font-bold tracking-tight text-slate-800 dark:text-slate-100'
+              ? 'my-4 sm:my-5 mt-8 sm:mt-10 text-xl sm:text-3xl font-bold tracking-tight text-slate-800 dark:text-slate-100 break-words'
               : depth === 3
-                ? 'my-4 mt-8 text-xl sm:text-2xl font-semibold tracking-tight text-slate-800 dark:text-slate-100'
-                : 'my-3 mt-6 text-lg font-semibold text-slate-800 dark:text-slate-200';
+                ? 'my-3.5 sm:my-4 mt-7 sm:mt-8 text-lg sm:text-2xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 break-words'
+                : 'my-3 mt-6 text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-200 break-words';
 
         const anchorSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`;
 
@@ -195,7 +195,7 @@ export async function renderPostMarkdown(
 
       paragraph({ tokens }) {
         const innerHtml = this.parser.parseInline(tokens);
-        return `<p class="mt-5 mb-2 leading-8 text-slate-700 dark:text-slate-300 text-[17px]">${innerHtml}</p>\n`;
+        return `<p class="mt-4 sm:mt-5 mb-2 leading-7 sm:leading-8 text-slate-700 dark:text-slate-300 text-base sm:text-[17px] break-words">${innerHtml}</p>\n`;
       },
 
       link({ href, title, tokens }) {
@@ -203,7 +203,7 @@ export async function renderPostMarkdown(
         const isExternal = href.startsWith('http://') || href.startsWith('https://');
         const targetAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
         const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
-        return `<a href="${escapeHtml(href)}"${titleAttr}${targetAttrs} class="font-semibold text-teal-700 dark:text-teal-400 underline underline-offset-4 decoration-teal-300 dark:decoration-teal-500/40 hover:decoration-teal-600 dark:hover:decoration-teal-300 hover:text-teal-800 dark:hover:text-teal-300 transition-colors">${innerHtml}</a>`;
+        return `<a href="${escapeHtml(href)}"${titleAttr}${targetAttrs} class="font-semibold text-teal-700 dark:text-teal-400 underline underline-offset-4 decoration-teal-300 dark:decoration-teal-500/40 hover:decoration-teal-600 dark:hover:decoration-teal-300 hover:text-teal-800 dark:hover:text-teal-300 transition-colors break-words">${innerHtml}</a>`;
       },
 
       image({ href, title, text }) {
@@ -219,7 +219,7 @@ export async function renderPostMarkdown(
           resolvedSrc = `/post-assets/${postSlug}/${resolvedSrc.replace(/^\.\//, '')}`;
         }
         const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
-        return `<img src="${escapeHtml(resolvedSrc)}" alt="${escapeHtml(text || '')}"${titleAttr} loading="lazy" decoding="async" class="my-8 rounded-xl border border-slate-200 dark:border-slate-700/80 max-w-full h-auto block bg-white dark:bg-slate-900" />`;
+        return `<img src="${escapeHtml(resolvedSrc)}" alt="${escapeHtml(text || '')}"${titleAttr} loading="lazy" decoding="async" class="my-6 sm:my-8 rounded-xl border border-slate-200 dark:border-slate-700/80 max-w-full h-auto block bg-white dark:bg-slate-900" />`;
       },
 
       codespan({ text }) {
@@ -229,7 +229,7 @@ export async function renderPostMarkdown(
       code({ text, lang }) {
         const rawLang = (lang || '').trim().split(/\s+/)[0].toLowerCase();
         if (rawLang === 'mermaid') {
-          return `<figure class="mermaid-wrapper my-8 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-900/80 p-4 sm:p-6 overflow-x-auto"><div class="mermaid-canvas" data-mermaid="${escapeHtml(text)}"><div class="font-mono text-xs text-slate-400 py-4 text-center">Rendering diagram&hellip;</div></div></figure>\n`;
+          return `<figure class="mermaid-wrapper my-6 sm:my-8 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-900/80 p-3 sm:p-6 overflow-x-auto"><div class="mermaid-canvas" data-mermaid="${escapeHtml(text)}"><div class="font-mono text-xs text-slate-400 py-4 text-center">Rendering diagram&hellip;</div></div></figure>\n`;
         }
 
         const displayLang =
@@ -252,17 +252,14 @@ export async function renderPostMarkdown(
 
         const copyBtnHtml = `<div class="code-block-header"><span class="code-lang-label">${escapeHtml(displayLang)}</span><button type="button" class="code-copy-btn" aria-label="Copy code" aria-live="polite"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div>`;
 
-        return highlightedPre.replace(
-          /^<pre([^>]*)>/,
-          `<pre$1>${copyBtnHtml}`
-        );
+        return `<div class="code-block-wrapper">${copyBtnHtml}${highlightedPre}</div>\n`;
       },
 
       table(token) {
         let headerCells = '';
         for (const cell of token.header) {
           const align = cell.align ? ` style="text-align:${cell.align}"` : '';
-          headerCells += `<th${align} class="px-4 py-2.5 border-r last:border-r-0 border-slate-200 dark:border-slate-700/80 font-semibold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800/80">${this.parser.parseInline(cell.tokens)}</th>`;
+          headerCells += `<th${align} class="px-3 py-2 sm:px-4 sm:py-2.5 border-r last:border-r-0 border-slate-200 dark:border-slate-700/80 font-semibold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800/80">${this.parser.parseInline(cell.tokens)}</th>`;
         }
 
         let bodyRows = '';
@@ -270,12 +267,12 @@ export async function renderPostMarkdown(
           let rowCells = '';
           for (const cell of row) {
             const align = cell.align ? ` style="text-align:${cell.align}"` : '';
-            rowCells += `<td${align} class="px-4 py-2.5 border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">${this.parser.parseInline(cell.tokens)}</td>`;
+            rowCells += `<td${align} class="px-3 py-2 sm:px-4 sm:py-2.5 border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">${this.parser.parseInline(cell.tokens)}</td>`;
           }
           bodyRows += `<tr class="border-b border-slate-200 dark:border-slate-800 last:border-b-0">${rowCells}</tr>`;
         }
 
-        return `<div class="overflow-x-auto my-8 rounded-xl border border-slate-200 dark:border-slate-700/80"><table class="min-w-full text-sm text-left"><thead class="border-b border-slate-200 dark:border-slate-700/80"><tr>${headerCells}</tr></thead><tbody>${bodyRows}</tbody></table></div>\n`;
+        return `<div class="table-scroll-wrapper overflow-x-auto my-6 sm:my-8 rounded-xl border border-slate-200 dark:border-slate-700/80"><table class="min-w-full text-xs sm:text-sm text-left"><thead class="border-b border-slate-200 dark:border-slate-700/80"><tr>${headerCells}</tr></thead><tbody>${bodyRows}</tbody></table></div>\n`;
       },
     },
   });

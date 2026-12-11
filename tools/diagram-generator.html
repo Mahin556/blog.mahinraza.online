@@ -77,8 +77,6 @@
         gap: 20px;
         align-items: start;
       }
-      @media (max-width: 1100px) { .workspace { grid-template-columns: 1fr; } }
-
       .sidebar {
         background: #ffffff;
         border: 1px solid #e2e8f0;
@@ -88,7 +86,6 @@
         max-height: calc(100vh - 96px);
         overflow-y: auto;
       }
-      @media (max-width: 1100px) { .sidebar { max-height: none; } }
 
       .preview-pane { position: sticky; top: 18px; display: flex; flex-direction: column; gap: 14px; }
       .card {
@@ -287,6 +284,21 @@
         cursor: pointer;
       }
       .copy-pill:hover { border-color: #14b8a6; color: #5eead4; }
+
+      @media (max-width: 1100px) {
+        .workspace { grid-template-columns: 1fr; }
+        .sidebar { max-height: none; }
+        .preview-pane { position: static; }
+      }
+      @media (max-width: 640px) {
+        body { padding: 12px; }
+        .top-nav { padding: 10px 12px; }
+        .sidebar, .card { padding: 14px; }
+        .mode-tabs, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        .side-switch { flex-wrap: wrap; }
+        .export-bar .btn-primary, .export-bar .btn-secondary { flex: 1 1 auto; text-align: center; }
+        input[type="text"], textarea, select { font-size: 16px; }
+      }
     </style>
   </head>
   <body>
