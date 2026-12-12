@@ -12,7 +12,7 @@ tags:
   - Backups
   - DevOps
   - Cryptography
-draft: true
+draft: false
 ---
 
 **GPG** (short for **GNU Privacy Guard**, also called `gnupg`) is a free, open-source security tool built on the **OpenPGP** standard. It solves two everyday security problems:
